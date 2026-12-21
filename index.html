@@ -269,9 +269,7 @@ html:not(.js) .ri-go{display:none}
 .news time{font-family:var(--mono);font-size:12.5px;color:var(--mu);white-space:nowrap}
 .news li:first-child time{color:var(--ink)}
 .news p{font-size:16px;line-height:1.62;text-wrap:pretty}
-.xref{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--mu);text-underline-offset:3px;transition:color .15s}
-.xref:hover{color:var(--ac);text-decoration-color:var(--ac)}
-.xref:hover strong{color:inherit}
+.news a strong{color:inherit}
 html[data-lang="zh"] .news p{line-height:1.8}
 html.js .news[data-all="false"] li:nth-child(n+6){display:none}
 .more{display:inline-flex;align-items:center;gap:8px;margin:20px 0 0 22px;padding:6px 13px;border:1px solid var(--ln2);border-radius:3px;background:transparent;font-size:14px;color:var(--mu);cursor:pointer;transition:color .15s,border-color .15s}
@@ -698,29 +696,29 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
       <li>
         <time datetime="2026-11"><span class="en">Nov 2026</span><span class="zh">2026.11</span></time>
         <p>
-          <span class="en">Our paper <a class="xref" href="#pub-pc3"><strong>PC<sup>3</sup></strong></a> has been accepted by <strong>HPCA 2027</strong> (the IEEE International Symposium on High-Performance Computer Architecture), with an acceptance rate of 17.9%. It proposes a confidentiality check placed after the cache hierarchy, which enables fast access control for confidential computing.</span>
-          <span class="zh">我们的论文 <a class="xref" href="#pub-pc3"><strong>PC<sup>3</sup></strong></a> 被 <strong>HPCA 2027</strong>（IEEE International Symposium on High-Performance Computer Architecture）录用，录用率 17.9%。该工作在缓存层次之后设置机密性检查，为机密计算提供快速的访问控制。</span>
+          <span class="en">Our paper <strong>PC<sup>3</sup></strong> has been accepted by <strong>HPCA 2027</strong> (the IEEE International Symposium on High-Performance Computer Architecture), with an acceptance rate of 17.9%. It proposes a confidentiality check placed after the cache hierarchy, which enables fast access control for confidential computing.</span>
+          <span class="zh">我们的论文 <strong>PC<sup>3</sup></strong> 被 <strong>HPCA 2027</strong>（IEEE International Symposium on High-Performance Computer Architecture）录用，录用率 17.9%。该工作在缓存层次之后设置机密性检查，为机密计算提供快速的访问控制。</span>
         </p>
       </li>
       <li>
         <time datetime="2026-10"><span class="en">Oct 2026</span><span class="zh">2026.10</span></time>
         <p>
-          <span class="en">Great news! My first-author paper <a class="xref" href="#pub-prophet"><strong>Prophet</strong></a> has been accepted by the <strong>IEEE International Symposium on Hardware Oriented Security and Trust (HOST) 2027</strong> (acceptance rate 24.7%). This work wraps up the main line of my PhD research. We built a transformer-based real-time predictor of NoC performance characteristics on a two-layer NoC, which provides strong evidence for countering DoS attacks.</span>
-          <span class="zh">好消息！我的一作论文 <a class="xref" href="#pub-prophet"><strong>Prophet</strong></a> 被 <strong>IEEE International Symposium on Hardware Oriented Security and Trust (HOST) 2027</strong> 录用（录用率 24.7%）！这是我博士期间主要工作的收尾之作。我们用 Transformer 在双层 NoC 上搭建了 NoC 性能特征的实时预测器，为应对 DoS 攻击提供了强有力的参考依据。</span>
+          <span class="en">Great news! My first-author paper <strong>Prophet</strong> has been accepted by the <strong>IEEE International Symposium on Hardware Oriented Security and Trust (HOST) 2027</strong> (acceptance rate 24.7%). This work wraps up the main line of my PhD research. We built a transformer-based real-time predictor of NoC performance characteristics on a two-layer NoC, which provides strong evidence for countering DoS attacks.</span>
+          <span class="zh">好消息！我的一作论文 <strong>Prophet</strong> 被 <strong>IEEE International Symposium on Hardware Oriented Security and Trust (HOST) 2027</strong> 录用（录用率 24.7%）！这是我博士期间主要工作的收尾之作。我们用 Transformer 在双层 NoC 上搭建了 NoC 性能特征的实时预测器，为应对 DoS 攻击提供了强有力的参考依据。</span>
         </p>
       </li>
       <li>
         <time datetime="2026-08"><span class="en">Aug 2026</span><span class="zh">2026.08</span></time>
         <p>
-          <span class="en">Two papers, <a class="xref" href="#pub-verve"><strong>VERVE</strong></a> and <a class="xref" href="#pub-clusterlearner"><strong>ClusterLearner</strong></a>, have been accepted by <strong>ICCD 2026</strong> (acceptance rate 26%). Both propose microarchitecture-level optimisations for the memory accesses of memory-intensive workloads such as LLMs.</span>
-          <span class="zh">两篇论文 <a class="xref" href="#pub-verve"><strong>VERVE</strong></a> 与 <a class="xref" href="#pub-clusterlearner"><strong>ClusterLearner</strong></a> 被 <strong>ICCD 2026</strong> 录用（录用率 26%）。两项工作均针对 LLM 等访存密集型负载的内存访问提出微架构级优化。</span>
+          <span class="en">Two papers, <strong>VERVE</strong> and <strong>ClusterLearner</strong>, have been accepted by <strong>ICCD 2026</strong> (acceptance rate 26%). Both propose microarchitecture-level optimisations for the memory accesses of memory-intensive workloads such as LLMs.</span>
+          <span class="zh">两篇论文 <strong>VERVE</strong> 与 <strong>ClusterLearner</strong> 被 <strong>ICCD 2026</strong> 录用（录用率 26%）。两项工作均针对 LLM 等访存密集型负载的内存访问提出微架构级优化。</span>
         </p>
       </li>
       <li>
         <time datetime="2026-08"><span class="en">Aug 2026</span><span class="zh">2026.08</span></time>
         <p>
-          <span class="en">Our paper “<a class="xref" href="#pub-aead">Practical Authenticated Encryption for Protecting AI Model Weights on Ultra-Low-Power Edge AI</a>” has been accepted by <strong>IEEE Embedded Systems Letters (ESL)</strong>.</span>
-          <span class="zh">论文 “<a class="xref" href="#pub-aead">Practical Authenticated Encryption for Protecting AI Model Weights on Ultra-Low-Power Edge AI</a>” 被 <strong>IEEE Embedded Systems Letters (ESL)</strong> 录用。</span>
+          <span class="en">Our paper “Practical Authenticated Encryption for Protecting AI Model Weights on Ultra-Low-Power Edge AI” has been accepted by <strong>IEEE Embedded Systems Letters (ESL)</strong>.</span>
+          <span class="zh">论文 “Practical Authenticated Encryption for Protecting AI Model Weights on Ultra-Low-Power Edge AI” 被 <strong>IEEE Embedded Systems Letters (ESL)</strong> 录用。</span>
         </p>
       </li>
       <li>
@@ -733,8 +731,8 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
       <li>
         <time datetime="2025-11"><span class="en">Nov 2025</span><span class="zh">2025.11</span></time>
         <p>
-          <span class="en">Our paper ‘<a class="xref" href="#pub-pack-defender">Pack Defender</a>’ (led by Shengkai) has been accepted by ASP-DAC 2026. See you in Hong Kong!</span>
-          <span class="zh">论文 ‘<a class="xref" href="#pub-pack-defender">Pack Defender</a>’（Shengkai 主导）被 ASP-DAC 2026 录用。香港见！</span>
+          <span class="en">Our paper ‘<a href="https://doi.org/10.1109/ASP-DAC66049.2026.11420513" target="_blank" rel="noopener">Pack Defender</a>’ (led by Shengkai) has been accepted by ASP-DAC 2026. See you in Hong Kong!</span>
+          <span class="zh">论文 ‘<a href="https://doi.org/10.1109/ASP-DAC66049.2026.11420513" target="_blank" rel="noopener">Pack Defender</a>’（Shengkai 主导）被 ASP-DAC 2026 录用。香港见！</span>
         </p>
       </li>
       <li>
@@ -754,8 +752,8 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
       <li>
         <time datetime="2024-09"><span class="en">Sep 2024</span><span class="zh">2024.09</span></time>
         <p>
-          <span class="en">Our paper ‘<a class="xref" href="#pub-zeki">ZeKi</a>’ and ‘<a class="xref" href="#pub-heloc-noc">Heloc-NoC</a>’ have been accepted by SoCC (International System-on-Chip Conference) 2024.</span>
-          <span class="zh">论文 ‘<a class="xref" href="#pub-zeki">ZeKi</a>’ 与 ‘<a class="xref" href="#pub-heloc-noc">Heloc-NoC</a>’ 被 SoCC（International System-on-Chip Conference）2024 录用。</span>
+          <span class="en">Our paper ‘<a href="https://doi.org/10.1109/SOCC62300.2024.10737800" target="_blank" rel="noopener">ZeKi</a>’ and ‘<a href="https://doi.org/10.1109/SOCC62300.2024.10737802" target="_blank" rel="noopener">Heloc-NoC</a>’ have been accepted by SoCC (International System-on-Chip Conference) 2024.</span>
+          <span class="zh">论文 ‘<a href="https://doi.org/10.1109/SOCC62300.2024.10737800" target="_blank" rel="noopener">ZeKi</a>’ 与 ‘<a href="https://doi.org/10.1109/SOCC62300.2024.10737802" target="_blank" rel="noopener">Heloc-NoC</a>’ 被 SoCC（International System-on-Chip Conference）2024 录用。</span>
         </p>
       </li>
       <li>
@@ -768,15 +766,15 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
       <li>
         <time datetime="2024-06"><span class="en">Jun 2024</span><span class="zh">2024.06</span></time>
         <p>
-          <span class="en">Paper accepted at DAC 2024: “<a class="xref" href="#pub-dl2fence">DL2Fence: Deep Learning and Frame Fusion for DoS Detection in NoCs</a>”</span>
-          <span class="zh">论文被 DAC 2024 录用：“<a class="xref" href="#pub-dl2fence">DL2Fence: Deep Learning and Frame Fusion for DoS Detection in NoCs</a>”</span>
+          <span class="en">Paper accepted at DAC 2024: “<a href="https://doi.org/10.1145/3649329.3655921" target="_blank" rel="noopener">DL2Fence: Deep Learning and Frame Fusion for DoS Detection in NoCs</a>”</span>
+          <span class="zh">论文被 DAC 2024 录用：“<a href="https://doi.org/10.1145/3649329.3655921" target="_blank" rel="noopener">DL2Fence: Deep Learning and Frame Fusion for DoS Detection in NoCs</a>”</span>
         </p>
       </li>
       <li>
         <time datetime="2024-03"><span class="en">Mar 2024</span><span class="zh">2024.03</span></time>
         <p>
-          <span class="en">Paper accepted in IEEE JETCAS: “<a class="xref" href="#pub-gns">GNS: Graph-based Network-on-Chip Shield</a>”</span>
-          <span class="zh">论文被 IEEE JETCAS 录用：“<a class="xref" href="#pub-gns">GNS: Graph-based Network-on-Chip Shield</a>”</span>
+          <span class="en">Paper accepted in IEEE JETCAS: “<a href="https://doi.org/10.1109/JETCAS.2024.3438435" target="_blank" rel="noopener">GNS: Graph-based Network-on-Chip Shield</a>”</span>
+          <span class="zh">论文被 IEEE JETCAS 录用：“<a href="https://doi.org/10.1109/JETCAS.2024.3438435" target="_blank" rel="noopener">GNS: Graph-based Network-on-Chip Shield</a>”</span>
         </p>
       </li>
     </ol>
@@ -911,7 +909,7 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
             <span class="rk rk-j en" title="JCR 2025 quartile (best category)">JCR Q3</span>
             <span class="rk rk-j zh" title="JCR 2025 分区（取最高学科）">JCR Q3</span>
             <span class="rk rk-j zh" title="新锐期刊分区表 2026（大类）">新锐 4区</span>
-            <a class="lnk" href="https://ieeexplore.ieee.org/document/11174973" target="_blank" rel="noopener">DOI</a>
+            <a class="lnk" href="https://ieeexplore.ieee.org/document/11174973" target="_blank" rel="noopener">IEEE</a>
           </p>
         </div>
       </li>
@@ -925,8 +923,7 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
             <span class="rate"><span class="en">Acceptance rate 22%</span><span class="zh">录用率 22%</span></span>
             <span class="rk rk-a en" title="ICORE2026 conference ranking">CORE A*</span>
             <span class="rk rk-a zh" title="CCF 推荐目录第七版（2026）">CCF A</span>
-            <a class="lnk" href="https://dl.acm.org/doi/10.1145/3649329.3655921" target="_blank" rel="noopener">DOI</a>
-            <a class="lnk" href="https://arxiv.org/abs/2403.13563" target="_blank" rel="noopener">arXiv</a>
+            <a class="lnk" href="https://doi.org/10.1145/3649329.3655921" target="_blank" rel="noopener">DOI</a>
           </p>
         </div>
       </li>
@@ -945,7 +942,7 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
           </p>
         </div>
       </li>
-      <li class="pub" id="pub-gns" data-type="jour" data-ri="noc">
+      <li class="pub" id="pub-gns" data-type="jour" data-ri="noc" data-doi="10.1109/JETCAS.2024.3438435">
         <div class="pub-k"><b>JETCAS</b><span>2024</span></div>
         <div>
           <h3>GNS: Graph-based Network-on-Chip Shield for Early Defense Against Malicious Nodes in MPSoC</h3>
@@ -955,11 +952,11 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
             <span class="rk rk-j en" title="JCR 2025 quartile (best category)">JCR Q2</span>
             <span class="rk rk-j zh" title="JCR 2025 分区（取最高学科）">JCR Q2</span>
             <span class="rk rk-j zh" title="新锐期刊分区表 2026（大类）">新锐 3区</span>
-            <a class="lnk" href="https://ieeexplore.ieee.org/document/10623215" target="_blank" rel="noopener">DOI</a>
+            <a class="lnk" href="https://doi.org/10.1109/JETCAS.2024.3438435" target="_blank" rel="noopener">DOI</a>
           </p>
         </div>
       </li>
-      <li class="pub" id="pub-tampml" data-type="jour" data-ri="noc">
+      <li class="pub" id="pub-tampml" data-type="jour" data-ri="noc" data-doi="10.1109/TETC.2024.3434663">
         <div class="pub-k"><b>TETC</b><span>2024</span></div>
         <div>
           <h3>TampML: Tampering Attack Detection and Malicious Nodes Localization in NoC-based MPSoC</h3>
@@ -969,11 +966,11 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
             <span class="rk rk-j en" title="JCR 2025 quartile (best category)">JCR Q2</span>
             <span class="rk rk-j zh" title="JCR 2025 分区（取最高学科）">JCR Q2</span>
             <span class="rk rk-j zh" title="新锐期刊分区表 2026（大类）">新锐 3区</span>
-            <a class="lnk" href="https://ieeexplore.ieee.org/document/10648582" target="_blank" rel="noopener">DOI</a>
+            <a class="lnk" href="https://doi.org/10.1109/TETC.2024.3434663" target="_blank" rel="noopener">DOI</a>
           </p>
         </div>
       </li>
-      <li class="pub" id="pub-trojan" data-type="conf" data-ri="noc">
+      <li class="pub" id="pub-trojan" data-type="conf" data-ri="noc" data-doi="10.1145/3566097.3567922">
         <div class="pub-k"><b>ASP-DAC</b><span>2023</span></div>
         <div>
           <h3>Hardware Trojan Detection and High-Precision Localization in NoC-based MPSoC Using Machine Learning</h3>
@@ -983,7 +980,7 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
             <span class="rate"><span class="en">Acceptance rate 31%</span><span class="zh">录用率 31%</span></span>
             <span class="rk rk-b en" title="ICORE2026 conference ranking">CORE B</span>
             <span class="rk rk-c zh" title="CCF 推荐目录第七版（2026）">CCF C</span>
-            <a class="lnk" href="https://ieeexplore.ieee.org/document/10044814" target="_blank" rel="noopener">DOI</a>
+            <a class="lnk" href="https://doi.org/10.1145/3566097.3567922" target="_blank" rel="noopener">DOI</a>
           </p>
         </div>
       </li>
@@ -996,7 +993,7 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
           <p class="pub-x">
             <span class="rk rk-c en" title="ICORE2026 conference ranking">CORE C</span>
             <span class="rk rk-b zh" title="CCF 推荐目录第七版（2026）">CCF B</span>
-            <a class="lnk" href="https://ieeexplore.ieee.org/document/9181027" target="_blank" rel="noopener">DOI</a>
+            <a class="lnk" href="https://ieeexplore.ieee.org/document/9181027" target="_blank" rel="noopener">IEEE</a>
           </p>
         </div>
       </li>
@@ -1006,9 +1003,6 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
           <h3>Quattro: Transformer-Accelerated Iterative Linear Quadratic Regulator Framework for Fast Trajectory Optimization</h3>
           <p class="pub-a">Yue Wang, <strong>Haoyu Wang</strong>, Zhaoxing Li</p>
           <p class="pub-v">64th IEEE Conference on Decision and Control (CDC), 2025</p>
-          <p class="pub-x">
-            <a class="lnk" href="https://arxiv.org/abs/2504.01806" target="_blank" rel="noopener">arXiv</a>
-          </p>
         </div>
       </li>
       <li class="pub" id="pub-cascade" data-type="conf" data-ri="noc" data-doi="10.1109/ISCAS46773.2023.10182218">
@@ -1061,12 +1055,12 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
         </div>
       </li>
     </ol>
-    <div class="book" id="pub-cnn-book" data-type="book" data-ri="dla">
+    <div class="book" id="pub-cnn-book" data-type="book" data-ri="dla" data-doi="10.1007/978-3-032-08514-6">
       <h3 class="sub"><span class="en">Book Chapters</span><span class="zh">图书章节</span></h3>
       <h3>Convolutional Neural Network Accelerators: From Basic Design Principles to Advanced Security Applications</h3>
       <p><span class="en">Editor: Basel Halak · Contributing Author (3 Chapters): <strong>Haoyu Wang</strong></span><span class="zh">主编：Basel Halak · 参与撰写（3 章）：<strong>Haoyu Wang</strong></span></p>
       <p>Springer, 2026. ISBN: 978-3-032-08513-9</p>
-      <p class="pub-x"><a class="lnk" href="https://link.springer.com/978-3-032-08513-9" target="_blank" rel="noopener">Springer</a><a class="lnk" href="https://www.amazon.co.uk/dp/3032085136" target="_blank" rel="noopener">Amazon</a></p>
+      <p class="pub-x"><a class="lnk" href="https://doi.org/10.1007/978-3-032-08514-6" target="_blank" rel="noopener">DOI</a><a class="lnk" href="https://www.amazon.co.uk/dp/3032085136" target="_blank" rel="noopener">Amazon</a></p>
     </div>
   </div>
 </section>
@@ -1285,8 +1279,6 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
     e.preventDefault();go(KEYS[k],'key')});
   /* research cards and names in the news lead to papers */
   $$('.ri-go').forEach(function(b){b.addEventListener('click',function(){setFilter('all',b.getAttribute('data-t'));go(5,'card')})});
-  D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.xref');if(!a||!plain(e))return;
-    var el=D.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();goItem(el,'push')});
 
   /* ---- die map: one cell per item, a status line, cross-probing, and jumps to single items ---- */
   var die=$('#die'),statM=$('.stat-m'),statH=$('#stat-h'),cellsOf={};
@@ -1324,7 +1316,7 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
     function hot(on){$$('.rail [data-s="'+k+'"]').forEach(function(x){if(on)x.classList.add('hot');else x.classList.remove('hot')})}
     el.addEventListener('mouseenter',function(){hot(true)});el.addEventListener('mouseleave',function(){hot(false)})});
 
-  /* ---- every paper: its own anchor, a link to copy and its BibTeX ---- */
+  /* ---- every paper: its own anchor and its BibTeX ---- */
   var used={};items.forEach(function(el){if(el.id)used[el.id]=1});
   function titleOf(h){var c=h.cloneNode(true);$$('sup',c).forEach(function(x){x.textContent='$^{'+x.textContent+'}$'});return c.textContent.replace(/\s+/g,' ').trim()}
   items.forEach(function(el){if(el.id)return;var t=titleOf($('h3:not(.sub)',el)),b=(t.indexOf(':')>0?t.split(':')[0]:t.split(' ').slice(0,3).join(' ')).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),id='pub-'+b,k=2;
@@ -1337,22 +1329,20 @@ html:not(.js) .tabs,html:not(.js) .topics{display:none}
     if(el.classList.contains('book')){t=titleOf($('h3:not(.sub)',el));var all=el.textContent.replace(/\s+/g,' '),ed=(all.match(/Editor:\s*([^·]+?)\s*·/)||[])[1]||'',
         pp=$$('p',el).filter(function(p){return /ISBN/.test(p.textContent)})[0],pm=pp&&pp.textContent.replace(/\s+/g,' ').match(/^\s*([^,]+),\s*(\d{4})\.?\s*ISBN:?\s*([0-9Xx-]+)/);
       ty='book';key=(ed.split(' ').pop()||'book').toLowerCase()+(pm?pm[2]:'')+word(t);
-      f=[['title','{'+esc(t)+'}'],['editor',ed?lf(ed):''],['publisher',pm?pm[1].trim():''],['year',pm?pm[2]:''],['isbn',pm?pm[3]:'']]}
+      f=[['title','{'+esc(t)+'}'],['editor',ed?lf(ed):''],['publisher',pm?pm[1].trim():''],['year',pm?pm[2]:''],['isbn',pm?pm[3]:''],['doi',el.getAttribute('data-doi')||'']]}
     else{t=titleOf($('h3',el));var au=$('.pub-a',el).textContent.split(/\s*,\s*/).filter(Boolean).map(lf),yr=$('.pub-k span',el).textContent.trim(),
         v=$('.pub-v',el).textContent.replace(/\s+/g,' ').trim().replace(new RegExp(',\\s*'+yr+'$'),''),jour=el.getAttribute('data-type')==='jour',doi=el.getAttribute('data-doi'),lk=$('.lnk',el);
       ty=jour?'article':'inproceedings';key=(au[0]||'anon').split(',')[0].toLowerCase().replace(/[^a-z]/g,'')+yr+word(t);
       f=[['title','{'+esc(t)+'}'],['author',au.join(' and ')],[jour?'journal':'booktitle',esc(v)],['year',yr],doi?['doi',doi]:['url',lk?lk.href:'']]}
     return '@'+ty+'{'+key+',\n'+f.filter(function(x){return x[1]}).map(function(x){return '  '+x[0]+' = {'+x[1]+'}'}).join(',\n')+'\n}'}
-  var canon=($('link[rel="canonical"]')||{}).href||'';
-  function url(id){return (canon||location.href).replace(/#.*$/,'')+'#'+id}
   var OK='<span class="act-ok"><span class="en">Copied</span><span class="zh">已复制</span></span>';
   items.forEach(function(el){var x=$('.pub-x',el);
     if(!x){x=D.createElement('p');x.className='pub-x';$('h3',el).parentNode.appendChild(x)}
-    x.insertAdjacentHTML('beforeend','<button class="act" type="button" data-do="bib"><span class="act-l">BibTeX</span>'+OK+'</button><button class="act" type="button" data-do="link"><span class="act-l"><span class="en">Link</span><span class="zh">链接</span></span>'+OK+'</button>')});
+    x.insertAdjacentHTML('beforeend','<button class="act" type="button" data-do="bib"><span class="act-l">BibTeX</span>'+OK+'</button>')});
   function copy(s,ok,fail){function old(){var ta=D.createElement('textarea'),r=false;ta.value=s;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-999px';D.body.appendChild(ta);ta.select();
       try{r=D.execCommand('copy')}catch(e){}D.body.removeChild(ta);if(r)ok();else fail()}
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(ok,old);else old()}
-  psec.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.act');if(!b)return;var el=b.closest('.pub,.book'),bibtex=b.getAttribute('data-do')==='bib',s=bibtex?bib(el):url(el.id);
+  psec.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.act');if(!b)return;var el=b.closest('.pub,.book'),s=bib(el);
     copy(s,function(){b.setAttribute('data-ok','');clearTimeout(b.t);b.t=setTimeout(function(){b.removeAttribute('data-ok')},1600)},
       function(){var box=$('.bibbox',el);if(!box){box=D.createElement('textarea');box.className='bibbox';box.readOnly=true;box.spellcheck=false;b.parentNode.parentNode.appendChild(box)}
         box.value=s;box.rows=Math.min(12,s.split('\n').length);box.focus();box.select()})});

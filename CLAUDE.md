@@ -46,9 +46,10 @@
   - `data-ri`：所属研究方向，可以写多个，用空格分开。`sca` 安全计算机体系结构，`noc` 片上网络安全，`dla` 深度学习加速器；不属于这三个方向就留空。
   - `data-doi`：有 DOI 就写（不带 https://doi.org/ 前缀），BibTeX 里会用到；没有就删掉这个属性。
   - `.pub-k` 里写 venue 缩写和年份；作者行里本人用 `<strong>`；会议和期刊全称后面带括号缩写，例如 (HPCA)。
-  - `.pub-x` 一行依次放录用率（`.rate`，SOCC 不加）、评级标签（`.rk`）和链接（`.lnk`，出版社页面写 DOI，预印本写 arXiv）。
-  - “BibTeX”和“Link”两个按钮由脚本自动加在 `.pub-x` 末尾，不要手写。BibTeX 由页面上的标题、作者、会议或期刊名、年份和 DOI 自动生成；会议论文生成 `@inproceedings`，期刊生成 `@article`，图书生成 `@book`。“Link”复制的是正式站点地址加锚点。
-- 动态里提到论文时，把论文名写成站内链接，例如 `<a class="xref" href="#pub-prophet"><strong>Prophet</strong></a>`，点击会跳到那篇论文并高亮。
+  - `.pub-x` 一行依次放录用率（`.rate`，SOCC 不加）、评级标签（`.rk`）和链接（`.lnk`）。
+  - 链接每篇只放一个，按这个顺序选：有 DOI 就放 `https://doi.org/…`，文字写 DOI；没有 DOI 就放 IEEE Xplore 或 ACM Digital Library 的论文页，文字写 IEEE 或 ACM；两者都没有就不放链接。不放 arXiv，也不放指回本页的链接。
+  - “BibTeX”按钮由脚本自动加在 `.pub-x` 末尾，不要手写。BibTeX 由页面上的标题、作者、会议或期刊名、年份和 DOI 自动生成；会议论文生成 `@inproceedings`，期刊生成 `@article`，图书生成 `@book`。
+- 动态里提到论文时，论文名的链接和论文条目用同一个出版方链接（DOI、IEEE 或 ACM，新窗口打开）；论文还没有正式页面时就写纯文字，不加链接。
 - 评级标签：`.rk` 加 `rk-a`、`rk-b`、`rk-c` 或 `rk-j`。中文版（再加 `zh`）标 CCF、JCR 和新锐分区，英文版（再加 `en`）标 CORE 等级和 JCR 分区。版本年份写在 title 里，目录更新时同步改。未收录的刊会不加标签。
 - 加资助项目：在 `<ul class="fund">` 里复制一个 `<li>`。
 - 加研究方向：在研究方向的 `<ul class="ri">` 里加一个 `<li data-t="新代号">`（卡片里带 `.ri-go` 按钮，`data-t` 相同），在论文区的 `.topics` 里加一个同代号的 `.chip`，再把相关论文的 `data-ri` 补上这个代号。数量全部自动统计。
@@ -59,4 +60,4 @@
 
 ## 本地预览
 python3 -m http.server 然后打开 http://localhost:8000。
-检查项：中英切换、昼夜切换、die map 点击跳转与小格悬停（含研究方向和论文的联动）、字母键跳转和侧栏信号、News 展开与收起、论文类型和研究方向两组筛选、BibTeX 与 Link 复制、动态里的论文链接、手机宽度下顶栏字母和四个长章节的折叠、图片与 CV 链接。
+检查项：中英切换、昼夜切换、die map 点击跳转与小格悬停（含研究方向和论文的联动）、字母键跳转和侧栏信号、News 展开与收起、论文类型和研究方向两组筛选、BibTeX 复制、论文和动态里的出版方链接、手机宽度下顶栏字母和四个长章节的折叠、图片与 CV 链接。
