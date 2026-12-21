@@ -1,32 +1,62 @@
-# henryinuk.github.io 维护指南（新版主页）
+# henryinuk.github.io 维护指南
 
-纯静态站点，无构建步骤：改完 index.html 直接 git push 即部署。
+纯静态站点，无构建步骤，无外部依赖：改完 index.html 直接 git push 即部署。
+页面不再使用 support.js、React 或 Google Fonts，字体已自托管在 assets/fonts/。
 
 ## 文件结构
-- index.html — 唯一页面，所有内容都在这里
-- support.js — 页面渲染运行时，**不要修改**
-- assets/img/ — 图片（logo、研究方向图标、头像 avatar-new.jpg）
-- assets/files/ — CV PDF
+- index.html：唯一页面。内容、样式（`<style>`）和脚本（底部 `<script>`）都在这里
+- assets/img/：头像 avatar-sq.jpg（正方形）、amd.png、damo.jpeg
+- assets/fonts/：IBM Plex Sans 与 IBM Plex Mono（仅拉丁字符，中文用系统字体），OFL.txt 是字体许可
+- assets/files/：CV PDF
 
-## index.html 结构
-- <helmet><style> 内是全局配色变量：浅色在 :root，深色在 @media (prefers-color-scheme:dark)。主题强调色 = --accent。
-- <x-dc> 与 </x-dc> 之间是页面内容（HTML，内联样式）。
-- 底部 <script data-dc-script> 是少量交互逻辑（中英切换、News 展开），一般不需要动。
+## 设计概念（改样式前先读）
+- 整体是克制的技术文档风格：中性灰阶，唯一的强调色 `--ac` 只留给活动的东西，即当前所在的模块、指针下的元素、流动的信号和链接。不要加装饰性的芯片引脚、金手指、电路板纹理一类元素，头像保持干净的方形相框。
+- 首屏右侧是 die map（芯片布局图），它就是导航。每个模块是一个栏目，点击跳转。模块里的小格由页面底部的脚本按内容自动生成，一格对应一条内容（一篇论文、一条动态、一个项目）。悬停小格时，下方状态行显示这条内容，点击小格直接跳到那一条。
+- 模块之间的走线通道里有信号在跑，页面打开时模块依次放置。这类小动画是设计的一部分。新增动画保持同样的克制：小、慢、只用强调色，并且在系统设置了减少动态效果时关闭。
+- 每个栏目有一个大写字母作为索引：A 关于、R 研究方向、E 工作经历、N 动态、F 资助项目、P 论文发表、T 教学与服务。字母出现在首屏 die map 模块的右上角、侧栏缩小版 die map 的模块里、目录行首和顶栏里。在页面上直接按这些字母键会跳到对应栏目（输入框里和按着 Ctrl、Cmd、Alt 时不触发）。
+- 桌面端左侧是缩小的 die map 加目录，当前栏目对应的模块会填色，各栏目标题前的小方块同步点亮，鼠标移到模块或目录行，另一边同步高亮。点侧栏或按字母键时，一个信号沿走线从当前模块跑到目标模块，再把目标点亮；路径由脚本按缩小版的布局自动计算，不用手动维护。
+- 平板宽度（810–1099px）顶栏显示“字母加名称”；更窄的平板和手机顶栏只显示七个字母，样式和旁边的语言、昼夜开关一致，当前栏目填色。
+- 研究方向和论文联动：首屏 die map 里悬停研究方向的小格，属于这个方向的论文小格会点亮；悬停论文小格，它所属的研究方向小格点亮；点研究方向小格会跳到论文列表并只显示这个方向。研究方向卡片下的“Related papers”按钮作用相同。
+- die map 四周的一圈小方块按 13px 一格排列（手机端 11px）。桌面端的高度取 394、355、381 这类 13n+30 的值，宽度由 CSS 自动取整，方块才能落在整像素上不发虚。改 die map 尺寸时保持这个规律。
+- 研究方向的三张示意图是内联 SVG，里面的信号是动的。
+- 字体：正文和标题用 IBM Plex Sans，数据和标注（日期、数量、会议缩写、状态行）用 IBM Plex Mono。
+
+## 配色
+全部颜色在 `<style>` 顶部两段：`:root`（白天）和 `:root[data-theme="dark"]`（夜间）。换配色只改这两段。
+常用变量：`--ac`（强调色，改它时同步改 `--ac-rgb`）、`--bg`（页面底色）、`--sf`（面板底色）、`--ink`（标题色）、`--ln2`（线条）。
 
 ## 双语规则（重要）
 每处文案成对出现，改内容时两个都要改：
-- 行内：<span style="display:var(--en,inline)">English</span><span style="display:var(--zh,none)">中文</span>
-- 块级：display:var(--en-b,block) / var(--zh-b,none)
-纯英文内容（论文标题、作者、期刊名）不需要成对。
+
+    <span class="en">English</span><span class="zh">中文</span>
+
+块级元素同理（`<p class="en">` 和 `<p class="zh">`）。纯英文内容（论文标题、作者、期刊名）不需要成对。
+语言由 `<html data-lang>` 控制。首次访问按浏览器语言和时区自动选择，之后记住访客的选择（localStorage 的 hw-lang）。
+
+## 昼夜模式
+由 `<html data-theme>` 控制。默认跟随系统，访客手动切换后记住（localStorage 的 hw-theme）。
 
 ## 常见更新
-- 加 News：在 News 区块复制一整行 <div style="display:flex;gap:16px">…（日期 span + 双语正文 span），最新放最上面。默认只显示前 5 条：第 6 条起要包在 <div style="display:var(--news-extra,none)"> 里，并把逻辑脚本与按钮文案里的“全部 10 条 / all 10 entries”数字改成新总数。
-- 加论文：复制一个 grid-template-columns:88px 1fr 条目，改 venue 标签、评级标签、标题、作者（本人加粗）、期刊/会议与年份、[PDF] 链接；会议录用率沿用现有加粗 span 格式（SOCC 不加）。
-- 评级标签：加在论文信息行末尾（[PDF] 之前）的 .rk 小标签。中文版标 CCF（rk-a/b/c）、JCR 和新锐分区（rk-j）；英文版标会议的 CORE 等级（ICORE2026）和期刊的 JCR 分区。两种语言分别用 --zh / --en 的 span 包裹。版本年份写在 title 里，目录更新时同步改；未收录的刊会不加标签。
-- Publications 的分类 tab（Conference / Journal & Transaction / Book Chapter）靠条目最外层 style 里的 display:var(--pub-conf,grid)（会议）、display:var(--pub-jour,grid)（期刊）过滤；图书章节整块包在 display:var(--pub-book,block) 里。新增论文时请复制同类别的现有条目，不要混用。会议和期刊名称后面要带括号缩写，例如 (HPCA)。
-- 换头像：替换 assets/img/avatar-new.jpg（正方形裁切最佳）。
-- 换主题色：同时改 :root 和 dark 里的 --accent。
+数量、分类 tab 上的数字和 die map 里的小格都由脚本从页面内容统计，新增或删除条目后不用改任何数字。
+
+- 加 News：在 `<ol class="news">` 最上面复制一个 `<li>`。`<time>` 里英文写 `Nov 2026`，中文写 `2026.11`，datetime 写 `2026-11`。默认只显示最新 5 条。
+- 加论文：在 `<ol class="pubs">` 里复制一个同类别的 `<li class="pub">`，然后改这几处：
+  - `id="pub-简称"`：论文的锚点，别人可以用 `https://henryinuk.github.io/#pub-简称` 直接打开这一篇，必须唯一。漏写时脚本会按标题自动生成一个。
+  - `data-type`：`conf` 是会议，`jour` 是期刊。
+  - `data-ri`：所属研究方向，可以写多个，用空格分开。`sca` 安全计算机体系结构，`noc` 片上网络安全，`dla` 深度学习加速器；不属于这三个方向就留空。
+  - `data-doi`：有 DOI 就写（不带 https://doi.org/ 前缀），BibTeX 里会用到；没有就删掉这个属性。
+  - `.pub-k` 里写 venue 缩写和年份；作者行里本人用 `<strong>`；会议和期刊全称后面带括号缩写，例如 (HPCA)。
+  - `.pub-x` 一行依次放录用率（`.rate`，SOCC 不加）、评级标签（`.rk`）和链接（`.lnk`，出版社页面写 DOI，预印本写 arXiv）。
+  - “BibTeX”和“Link”两个按钮由脚本自动加在 `.pub-x` 末尾，不要手写。BibTeX 由页面上的标题、作者、会议或期刊名、年份和 DOI 自动生成；会议论文生成 `@inproceedings`，期刊生成 `@article`，图书生成 `@book`。“Link”复制的是正式站点地址加锚点。
+- 动态里提到论文时，把论文名写成站内链接，例如 `<a class="xref" href="#pub-prophet"><strong>Prophet</strong></a>`，点击会跳到那篇论文并高亮。
+- 评级标签：`.rk` 加 `rk-a`、`rk-b`、`rk-c` 或 `rk-j`。中文版（再加 `zh`）标 CCF、JCR 和新锐分区，英文版（再加 `en`）标 CORE 等级和 JCR 分区。版本年份写在 title 里，目录更新时同步改。未收录的刊会不加标签。
+- 加资助项目：在 `<ul class="fund">` 里复制一个 `<li>`。
+- 加研究方向：在研究方向的 `<ul class="ri">` 里加一个 `<li data-t="新代号">`（卡片里带 `.ri-go` 按钮，`data-t` 相同），在论文区的 `.topics` 里加一个同代号的 `.chip`，再把相关论文的 `data-ri` 补上这个代号。数量全部自动统计。
+- 加栏目：除了正文里的 `<section>`，还要在 die map（`#die` 和 `.mini` 两处）、目录（`.toc`）和顶栏（`.bar-nav`）各加一项，并把脚本里的 `ids` 数组补上，几处的顺序保持一致。再给新栏目选一个没用过的大写字母，写进 `.mini` 里对应模块和目录那一行的 `<span class="k">`。
+- 换头像：替换 assets/img/avatar-sq.jpg（正方形，建议 640×640）。
+- 改身份或邮箱：首屏的 `.role` 和 `.mail`，About 第一段，以及 `<title>` 和 `<meta name="description">`。邮箱沿用 `(at)` 写法防爬虫。
+- 页脚版本日期：footer 里的 `REV 2026.12`。
 
 ## 本地预览
-python3 -m http.server 然后打开 http://localhost:8000（直接双击 index.html 也可，字体加载需联网）。
-检查项：中英切换、News 展开/收起、深浅色（跟随系统）、图片与 CV 链接。
+python3 -m http.server 然后打开 http://localhost:8000。
+检查项：中英切换、昼夜切换、die map 点击跳转与小格悬停（含研究方向和论文的联动）、字母键跳转和侧栏信号、News 展开与收起、论文类型和研究方向两组筛选、BibTeX 与 Link 复制、动态里的论文链接、手机宽度下顶栏字母和四个长章节的折叠、图片与 CV 链接。
